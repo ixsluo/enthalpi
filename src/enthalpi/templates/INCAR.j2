@@ -1,0 +1,40 @@
+SYSTEM = opt
+
+#Initialize
+ISTART = 0
+ICHARG = 2
+SYMPREC = {{ symprec | default(1e-5) }}
+ISYM = {{ isym | default(0) }}
+PREC = Accurate
+ALGO = Normal # or fast
+#ISPIN = 2
+#MAGMOM =  4 4 6*0
+
+#Electronic degrees
+ENCUT = {{ encut | default(600) }}
+NELM    =  200
+NELMIN  =  6
+#NELMDL  =  -5
+EDIFF = {{ ediff | default(1e-6) }}
+
+#iron:1 0.2 non-iron:0 0.05###################
+ISMEAR = 0 ; SIGMA = 0.05
+
+#Ionic parameters
+IBRION = 2
+NSW = {{ nsw | default(300) }}
+ISIF = {{ isif | default(3) }} # 2 4 3
+POTIM = {{ potim | default(0.1) }}
+EDIFFG = {{ ediffg | default(-0.01) }}
+
+#K points and pressure
+KSPACING = {{ kspacing | default(0.25) }}
+PSTRESS = {{ pstress }}
+
+#File to write
+LCHARG = F
+LWAVE = F
+
+#Make it faster
+NCORE = {{ ncore | default(8) }}
+# KGAMMA = False
