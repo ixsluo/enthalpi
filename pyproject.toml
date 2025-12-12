@@ -1,0 +1,27 @@
+[project]
+name = "enthalpi"
+version = "0.1.0"
+description = "A enthalpy curves calculation package"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ase",
+    "pymatgen",
+    "pandas",
+    "spglib",
+    "phonopy",
+    "jinja2>=3.1.6",
+]
+
+[project.scripts]
+"enthalpi" = "enthalpi.cli:main"
+
+[[tool.uv.index]]
+name = "tsinghua-pypi"
+url = "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"
+
+[tool.uv]
+concurrent-downloads = 16  # for friendly display
+# where to download python
+python-install-mirror = "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download"
+# or set from CLI: export UV_PYTHON_INSTALL_MIRROR="https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download"
